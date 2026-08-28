@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Globe , Briefcase } from "lucide-react";
+import { Mail, Phone, MapPin, Globe, Briefcase } from "lucide-react";
 import { LuLinkedin } from "react-icons/lu";
 
 const ModernTemplate = ({ data, accentColor }) => {

@@ -1,12 +1,16 @@
-import { Mail, User2Icon, Lock } from 'lucide-react'
+import { Mail, Lock, User2Icon } from 'lucide-react'
 import React from 'react'
-
+import { useDispatch } from 'react-redux'
+import api from '../configs/api.js'
+import { login } from '../app/features/authSlice.js'
+import toast from 'react-hot-toast'
 
 const Login = () => {
-   const query = new URLSearchParams(window.location.search) 
-   const urlState = query.get('state')
-   const [state, setState] = React.useState( urlState || "login")
 
+    const dispatch = useDispatch()
+    const query = new URLSearchParams(window.location.search) 
+    const urlState = query.get('state')
+    const [state, setState] = React.useState(urlState === 'register' ? 'register' : "login")
 
     const [formData, setFormData] = React.useState({
         name: '',
@@ -16,13 +20,21 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-
+        try{
+            const { data } = await api.post(`/api/users/${state}`, formData)
+            dispatch(login(data))
+            localStorage.setItem('token', data.token)
+            toast.success(data.message)
+        } catch (error) {
+            toast(error?.response?.data?.message || error.message)
+        }
     }
 
     const handleChange = (e) => {
         const { name, value } = e.target
         setFormData(prev => ({ ...prev, [name]: value }))
     }
+
    return (
    <div className='flex items-center justify-center min-h-screen bg-gray-50'>
      <form onSubmit={handleSubmit} className="sm:w-[350px] w-full text-center border border-gray-300/60 rounded-2xl px-8 bg-white">
