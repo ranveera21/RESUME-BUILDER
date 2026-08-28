@@ -1,5 +1,5 @@
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
-import { LuLinkedin } from "react-icons/lu";
+import { LuGithub, LuLinkedin } from "react-icons/lu";
 
 const MinimalImageTemplate = ({ data, accentColor }) => {
     const formatDate = (dateStr) => {
@@ -78,6 +78,12 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
 						        <a target="_blank" href={data.personal_info?.website} className="flex items-center gap-2">
 							        <Globe size={14} style={{ color: accentColor }} />
 							        <span className="break-all text-xs">{data.personal_info.website.split("https://")[1] ? data.personal_info.website.split("https://")[1] : data.personal_info.website}</span>
+						        </a>
+					        )}
+					        {data.personal_info?.github && (
+						        <a target="_blank" href={data.personal_info?.github} className="flex items-center gap-2">
+							        <LuGithub size={14} style={{ color: accentColor }} />
+							        <span className="break-all text-xs">{data.personal_info.github.split("https://")[1] ? data.personal_info.github.split("https://")[1] : data.personal_info.github}</span>
 						        </a>
 					        )}
                         </div>

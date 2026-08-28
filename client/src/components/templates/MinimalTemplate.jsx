@@ -23,6 +23,7 @@ const MinimalTemplate = ({ data, accentColor }) => {
                     {data.personal_info?.profession && <span>{data.personal_info.profession}</span>}
                     {data.personal_info?.linkedin && (<span className="break-all">{data.personal_info.linkedin}</span>)}
                     {data.personal_info?.website && (<span className="break-all">{data.personal_info.website}</span>)}
+                    {data.personal_info?.github && (<span className="break-all">{data.personal_info.github}</span>)}
                 </div>
             </header>
 

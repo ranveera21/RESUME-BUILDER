@@ -1,5 +1,5 @@
 import { BriefcaseBusiness, Globe, Mail, MapPin, Phone, User } from 'lucide-react';
-import { LuLinkedin } from "react-icons/lu";
+import { LuGithub, LuLinkedin } from "react-icons/lu";
 import React from 'react';
 
 const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground }) => {
@@ -15,7 +15,8 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
         {key: "location", label: "Location", icon: MapPin, type: "text" },
         {key: "profession", label: "Profession", icon: BriefcaseBusiness, type: "text" },
         {key: "linkedin", label: "LinkedIn Profile", icon: LuLinkedin, type: "url" },
-        {key: "website", label: "Personal Website", icon: Globe, type: "url" }
+        {key: "website", label: "Personal Website", icon: Globe, type: "url" },
+        {key: "github", label: "GitHub Profile", icon: LuGithub, type: "url" }
     ]
 
   return (

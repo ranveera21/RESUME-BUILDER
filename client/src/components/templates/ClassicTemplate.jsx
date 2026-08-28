@@ -1,5 +1,5 @@
 import { Mail, Phone, MapPin, Globe, Briefcase } from "lucide-react";
-import { LuLinkedin } from "react-icons/lu";
+import { LuGithub, LuLinkedin } from "react-icons/lu";
 
 const ClassicTemplate = ({ data, accentColor }) => {
     const formatDate = (dateStr) => {
@@ -54,6 +54,12 @@ const ClassicTemplate = ({ data, accentColor }) => {
                         <div className="flex items-center gap-1">
                             <Globe className="size-4" />
                             <span className="break-all">{data.personal_info.website}</span>
+                        </div>
+                    )}
+                    {data.personal_info?.github && (
+                        <div className="flex items-center gap-1">
+                            <LuGithub className="size-4" />
+                            <span className="break-all">{data.personal_info.github}</span>
                         </div>
                     )}
                 </div>
